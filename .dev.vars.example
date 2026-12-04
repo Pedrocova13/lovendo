@@ -1,0 +1,3 @@
+# Claves de prueba oficiales de Turnstile (siempre aprueban). Copia este archivo como .dev.vars.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+SALT=cualquier-texto-largo-al-azar

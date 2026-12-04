@@ -1,0 +1,16 @@
+# Configuración de Cloudflare Pages (no es un Worker).
+name = "lovendo"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-04"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lovendo"
+database_id = "9740c4a5-0cda-4230-9af1-fc6fbaf5e6ab"
+migrations_dir = "migrations"
+
+# Turnstile: la clave pública va en index.html. TURNSTILE_SECRET y SALT son secretos:
+# en local van en .dev.vars y en producción con `wrangler pages secret put`.

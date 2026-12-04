@@ -8,5 +8,7 @@
     "dev": "npm run build && wrangler pages dev dist --port 8788",
     "deploy": "npm run build && wrangler pages deploy dist --project-name lovendo --branch main"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
 }
