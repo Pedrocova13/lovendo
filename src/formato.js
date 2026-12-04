@@ -4,7 +4,7 @@
 export const formatearCLP = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 export const rangoCLP = (min, max) =>
-  min === max ? formatearCLP(min) : `${formatearCLP(min)} – ${formatearCLP(max)}`;
+  min === max ? formatearCLP(min) : `${formatearCLP(min)} – ${formatearCLP(max)}`;
 
 export function redondearPrecio(n) {
   const paso = n >= 10000 ? 1000 : 500;

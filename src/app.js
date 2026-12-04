@@ -35,6 +35,7 @@ function pintarFotos() {
   lista.replaceChildren(...estado.fotos.map((f, i) => {
     const li = document.createElement('li');
     li.className = 'foto' + (f.listo ? '' : ' procesando');
+    if (!f.pintada) { li.classList.add('nueva'); f.pintada = true; } // solo la foto recién agregada entra animada
     const img = document.createElement('img');
     img.src = f.url;
     img.alt = `Foto ${i + 1}`;
@@ -154,7 +155,7 @@ const ESTADOS = {
   }),
   cuota: () => ({
     titulo: 'Por hoy no quedan avisos gratis',
-    texto: `Se usaron todos los avisos gratis de hoy. Vuelve ${horaReinicio()} y tus fotos tendrán su turno.`,
+    texto: `Se usaron todos los avisos gratis de hoy. Vuelve ${horaReinicio()} y podrás armar tu aviso.`,
     boton: 'Volver al inicio', accion: reiniciar,
   }),
   ia: () => ({

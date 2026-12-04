@@ -262,10 +262,23 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; border
 }
 .enlaces a:hover { border-color: var(--nogal); background: var(--nogal-claro); }
 .enlace-icono { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--salida); }
-.enlaces a:hover .enlace-icono { transform: translate(2px, -2px); }
+/* En pantallas táctiles el hover queda pegado tras tocar: el movimiento solo con mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .enlaces a:hover .enlace-icono { transform: translate(2px, -2px); }
+}
 
 #paso-estado p { font-size: 1.1875rem; }
 
+/* Cada paso entra suave al mostrarse (la animación corre al pasar de hidden a visible). */
+.paso:not([hidden]) { animation: aparece 220ms var(--salida) both; }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } }
+.foto.nueva { animation: brota 180ms var(--salida) both; }
+@keyframes brota { from { opacity: 0; transform: scale(0.96); } }
+
+/* Menos movimiento: se quitan desplazamientos y giros, se conservan los fundidos. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+  .esqueleto > div { animation: none; }
+  .paso:not([hidden]), .foto.nueva, .entra .etiqueta-wrap { animation: funde 200ms ease both; }
+  @keyframes funde { from { opacity: 0; } }
 }

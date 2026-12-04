@@ -10,7 +10,7 @@ test('formatearCLP usa punto de miles y signo peso', () => {
 });
 
 test('rangoCLP junta mínimo y máximo con guion largo', () => {
-  assert.equal(rangoCLP(40000, 60000), '$40.000 – $60.000');
+  assert.equal(rangoCLP(40000, 60000), '$40.000 – $60.000'); // el guion no queda solo al cortar la línea
 });
 
 test('rangoCLP muestra un solo precio si son iguales', () => {
