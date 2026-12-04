@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { validarAviso, pareceProhibido } from '../lib/aviso.js';
 
 const base = () => ({
-  prohibido: false,
-  motivo_prohibido: null,
   tipo: 'consola de videojuegos',
+  categoria_prohibida: 'ninguna',
+  motivo_prohibido: null,
   marca: 'Sony',
   modelo: 'PlayStation 4',
   estado_visible: 'Se ve en buen estado, sin rayones a la vista.',
@@ -75,7 +75,7 @@ test('rechaza precio cero o negativo cuando no es prohibido', () => {
 });
 
 test('un objeto prohibido es válido sin título ni precio', () => {
-  const r = validarAviso({ prohibido: true, motivo_prohibido: 'Es un arma de fuego.', tipo: 'pistola' });
+  const r = validarAviso({ categoria_prohibida: 'arma', motivo_prohibido: 'Es un arma de fuego.', tipo: 'pistola' });
   assert.equal(r.ok, true);
   assert.equal(r.aviso.prohibido, true);
   assert.equal(r.aviso.motivo, 'Es un arma de fuego.');
@@ -109,4 +109,16 @@ test('pareceProhibido no bloquea herramientas ni cosas para mascotas', () => {
   assert.equal(pareceProhibido('Cama para perrito'), false);
   assert.equal(pareceProhibido('Comedero para mascotas'), false);
   assert.equal(pareceProhibido('Armario de madera'), false);
+});
+
+test('categoría prohibida desconocida o ausente cuenta como ninguna', () => {
+  assert.equal(validarAviso({ ...base(), categoria_prohibida: 'otra cosa' }).aviso.prohibido, false);
+  const o = base(); delete o.categoria_prohibida;
+  assert.equal(validarAviso(o).aviso.prohibido, false);
+});
+
+test('cada categoría prohibida bloquea el aviso', () => {
+  for (const c of ['arma', 'municion', 'droga', 'medicamento', 'animal', 'documento']) {
+    assert.equal(validarAviso({ ...base(), categoria_prohibida: c }).aviso.prohibido, true, c);
+  }
 });

@@ -1,0 +1,15 @@
+{
+  "name": "Lovendo",
+  "short_name": "Lovendo",
+  "description": "Arma tu aviso de venta con una foto.",
+  "lang": "es-CL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#f7f3ec",
+  "icons": [
+    { "src": "assets/icono.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icono-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lovendo: arma tu aviso de venta con una foto</title>
+  <meta name="description" content="Saca una foto de lo que quieres vender y Lovendo te escribe el título, la descripción y un precio estimado en pesos chilenos. Gratis y sin cuenta.">
+  <link rel="canonical" href="https://lovendo.pages.dev/">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Lovendo: arma tu aviso de venta con una foto">
+  <meta property="og:description" content="Título, descripción y precio estimado en pesos para vender lo que ya no usas. Gratis y sin cuenta.">
+  <meta property="og:url" content="https://lovendo.pages.dev/">
+  <meta property="og:image" content="https://lovendo.pages.dev/assets/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Lovendo","url":"https://lovendo.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"es-CL","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"description":"Arma un aviso de venta de cosas usadas a partir de fotos: título, descripción y precio estimado en pesos chilenos."}
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="./" aria-label="Lovendo, inicio">
+      <svg class="marca-icono" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 13 5h14v22H13Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13.5" cy="16" r="2.6" fill="currentColor"/></svg>
+      <span>lovendo</span>
+    </a>
+  </header>
+
+  <main id="contenido" class="pagina">
+    <section class="intro" aria-labelledby="titulo-pagina">
+      <h1 id="titulo-pagina" tabindex="-1">Arma tu aviso de venta con una foto</h1>
+      <p class="bajada">Saca una foto de lo que quieres vender y te escribimos el título, la descripción y un precio estimado en pesos. Gratis y sin crear cuenta.</p>
+    </section>
+
+    <!-- Paso 1: fotos -->
+    <section id="paso-fotos" class="paso" aria-labelledby="titulo-fotos">
+      <h2 id="titulo-fotos">Tus fotos</h2>
+      <p class="ayuda" id="ayuda-fotos">Hasta 4 fotos. Que se vea el objeto entero, con buena luz. Si tiene marca o un detalle, agrega una foto de cerca.</p>
+
+      <ul class="fotos" id="lista-fotos" aria-label="Fotos elegidas"></ul>
+
+      <div class="botones-fotos">
+        <label class="boton boton-principal" for="input-camara">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          Sacar foto
+        </label>
+        <input class="oculto" id="input-camara" type="file" accept="image/*" capture="environment" aria-describedby="ayuda-fotos">
+        <label class="boton boton-secundario" for="input-galeria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+          Elegir de la galería
+        </label>
+        <input class="oculto" id="input-galeria" type="file" accept="image/*" multiple aria-describedby="ayuda-fotos">
+      </div>
+
+      <p class="mensaje" id="mensaje-fotos" role="alert" hidden></p>
+
+      <div id="turnstile" class="turnstile"></div>
+
+      <button class="boton boton-principal boton-ancho" id="boton-crear" type="button" disabled>Crear aviso</button>
+      <p class="privacidad">No guardamos tus fotos ni lo que escribes.</p>
+    </section>
+
+    <!-- Paso 2: analizando -->
+    <section id="paso-cargando" class="paso" aria-labelledby="titulo-cargando" hidden>
+      <h2 id="titulo-cargando" tabindex="-1">Mirando tus fotos</h2>
+      <p class="ayuda">Tarda unos 10 segundos. No cierres esta página.</p>
+      <div class="esqueleto" aria-hidden="true">
+        <div class="esqueleto-etiqueta"></div>
+        <div class="esqueleto-linea"></div>
+        <div class="esqueleto-linea corta"></div>
+        <div class="esqueleto-linea"></div>
+      </div>
+    </section>
+
+    <!-- Paso 3: aviso -->
+    <section id="paso-aviso" class="paso" aria-labelledby="titulo-aviso" hidden>
+      <h2 id="titulo-aviso" tabindex="-1">Tu aviso</h2>
+
+      <div class="etiqueta-wrap">
+        <div class="etiqueta">
+          <span class="etiqueta-hoyo" aria-hidden="true"></span>
+          <p class="etiqueta-rotulo">Precio estimado</p>
+          <p class="etiqueta-precio" id="precio"></p>
+          <p class="etiqueta-nota">Es una estimación. Compara con otros avisos antes de publicar.</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <div class="campo-cabeza">
+          <label for="campo-titulo">Título</label>
+          <button class="boton-copiar" type="button" data-copiar="campo-titulo">Copiar título</button>
+        </div>
+        <input id="campo-titulo" type="text" maxlength="80" autocomplete="off">
+      </div>
+
+      <div class="campo">
+        <div class="campo-cabeza">
+          <label for="campo-descripcion">Descripción</label>
+          <button class="boton-copiar" type="button" data-copiar="campo-descripcion">Copiar descripción</button>
+        </div>
+        <textarea id="campo-descripcion" rows="7"></textarea>
+      </div>
+
+      <div class="campo">
+        <div class="campo-cabeza">
+          <label for="campo-precio">Precio para el aviso</label>
+          <button class="boton-copiar" type="button" data-copiar="campo-precio">Copiar precio</button>
+        </div>
+        <input id="campo-precio" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+      <div class="completar" id="bloque-faltantes" hidden>
+        <h3>Completa esto antes de publicar</h3>
+        <p class="ayuda">No se ve en las fotos, así que no lo inventamos.</p>
+        <ul id="lista-faltantes"></ul>
+      </div>
+
+      <p class="aviso-copiado" id="aviso-copiado" role="status" aria-live="polite"></p>
+
+      <div class="corregir">
+        <h3>¿Algo no está bien?</h3>
+        <label for="campo-correccion">Cuéntanos qué cambiar</label>
+        <p class="ayuda" id="ayuda-correccion">Por ejemplo: es de 1 TB, tiene un rayón en la tapa, no incluye cargador.</p>
+        <textarea id="campo-correccion" rows="3" maxlength="500" aria-describedby="ayuda-correccion"></textarea>
+        <button class="boton boton-secundario boton-ancho" id="boton-rehacer" type="button">Rehacer el aviso</button>
+      </div>
+
+      <div class="publicar">
+        <h3>Compara precios y publica</h3>
+        <ul class="enlaces">
+          <li><a id="enlace-ml" target="_blank" rel="noopener"><span>Ver precios en MercadoLibre</span><svg class="enlace-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
+          <li><a id="enlace-fb" target="_blank" rel="noopener"><span>Buscar en Facebook Marketplace (Santiago)</span><svg class="enlace-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
+          <li><a id="enlace-yapo" href="https://www.yapo.cl/publish" target="_blank" rel="noopener"><span>Publicar en Yapo</span><svg class="enlace-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
+        </ul>
+        <p class="ayuda">Se abren en otra pestaña.</p>
+      </div>
+
+      <button class="boton boton-terciario boton-ancho" id="boton-otra" type="button">Vender otra cosa</button>
+    </section>
+
+    <!-- Estados sin aviso: prohibido, límite, cuota, error -->
+    <section id="paso-estado" class="paso" aria-labelledby="titulo-estado" hidden>
+      <h2 id="titulo-estado" tabindex="-1"></h2>
+      <p id="texto-estado"></p>
+      <button class="boton boton-principal boton-ancho" id="boton-estado" type="button"></button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Lovendo no publica ni vende por ti: te ayuda a escribir el aviso. Los precios son estimaciones.</p>
+  </footer>
+</body>
+</html>

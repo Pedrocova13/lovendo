@@ -20,3 +20,6 @@ export const enlaces = (busqueda) => ({
   facebook: `https://www.facebook.com/marketplace/santiago/search/?query=${encodeURIComponent(busqueda)}`,
   yapo: 'https://www.yapo.cl/publish',
 });
+
+// La IA deja "Dato: [completar]" donde no pudo ver algo; avisamos antes de copiar.
+export const faltaCompletar = (texto) => /\[\s*completar\s*\]/i.test(texto);

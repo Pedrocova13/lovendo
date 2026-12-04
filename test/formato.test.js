@@ -34,3 +34,10 @@ test('enlaces arma búsquedas de MercadoLibre y Facebook y publicar en Yapo', ()
 test('el slug de MercadoLibre quita tildes, ñ y signos', () => {
   assert.equal(enlaces('Silla ergonómica, cañón!').mercadolibre, 'https://listado.mercadolibre.cl/silla-ergonomica-canon');
 });
+
+test('faltaCompletar detecta las marcas [completar] que dejó la IA', async () => {
+  const { faltaCompletar } = await import('../src/formato.js');
+  assert.equal(faltaCompletar('Capacidad: [completar]'), true);
+  assert.equal(faltaCompletar('Capacidad: [ Completar ]'), true);
+  assert.equal(faltaCompletar('Capacidad: 1 TB'), false);
+});

@@ -7,7 +7,7 @@ import { MODELO } from '../lib/ia.js';
 const FOTO = 'data:image/jpeg;base64,' + 'A'.repeat(400);
 
 const avisoBueno = {
-  prohibido: false, motivo_prohibido: null, tipo: 'consola', marca: 'Sony', modelo: 'PlayStation 4',
+  tipo: 'consola', categoria_prohibida: 'ninguna', motivo_prohibido: null, marca: 'Sony', modelo: 'PlayStation 4',
   estado_visible: 'Se ve bien.', accesorios_visibles: [], datos_faltantes: ['capacidad'],
   titulo: 'PlayStation 4 negra', descripcion: 'Vendo PlayStation 4.', precio_min_clp: 120000, precio_max_clp: 160000,
 };
@@ -120,7 +120,7 @@ test('un error cualquiera de la IA es 502 amable', async () => {
 });
 
 test('objeto prohibido: 200 con prohibido y sin anuncio', async () => {
-  const { env, deps } = entorno([respuesta({ prohibido: true, motivo_prohibido: 'Es un arma.', tipo: 'pistola' })]);
+  const { env, deps } = entorno([respuesta({ categoria_prohibida: 'arma', motivo_prohibido: 'Es un arma.', tipo: 'pistola' })]);
   const json = await (await manejarAnalizar(pedir(cuerpo()), env, deps)).json();
   assert.equal(json.aviso.prohibido, true);
   assert.equal(json.aviso.titulo, undefined);
