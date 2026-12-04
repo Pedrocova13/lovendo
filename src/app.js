@@ -104,9 +104,12 @@ function actualizarBotonCrear() {
 
 let resolverToken = null;
 
+// El id del contenedor no puede ser "turnstile": el navegador lo expondría como window.turnstile.
+const hayTurnstile = () => typeof window.turnstile?.render === 'function';
+
 function iniciarTurnstile() {
-  if (!window.turnstile || estado.widget !== null) return;
-  estado.widget = window.turnstile.render('#turnstile', {
+  if (!hayTurnstile() || estado.widget !== null) return;
+  estado.widget = window.turnstile.render('#control-humano', {
     sitekey: SITEKEY,
     language: 'es',
     appearance: 'interaction-only',
@@ -119,12 +122,16 @@ function iniciarTurnstile() {
 
 function pedirToken() {
   return new Promise((resolve) => {
-    if (!window.turnstile) return resolve({ error: true });
-    iniciarTurnstile();
+    if (!hayTurnstile()) return resolve({ error: true });
     const reloj = setTimeout(() => resolve({ error: true }), 30000);
     resolverToken = (r) => { clearTimeout(reloj); resolverToken = null; resolve(r); };
-    window.turnstile.reset(estado.widget);
-    window.turnstile.execute(estado.widget);
+    try {
+      iniciarTurnstile();
+      window.turnstile.reset(estado.widget);
+      window.turnstile.execute(estado.widget);
+    } catch {
+      resolverToken({ error: true });
+    }
   });
 }
 
@@ -220,6 +227,10 @@ async function analizar({ correccion = null } = {}) {
       return;
     }
     mostrarEstado(ESTADOS[datos.error] ? datos.error : 'ia');
+  } catch (e) {
+    // Nunca dejar a la persona mirando la pantalla de carga.
+    console.error(e);
+    mostrarEstado('ia');
   } finally {
     estado.enviando = false;
     actualizarBotonCrear();
@@ -237,6 +248,7 @@ function pintarAviso() {
   $('precio').textContent = rangoCLP(a.precioMin, a.precioMax);
   $('campo-titulo').value = a.titulo;
   $('campo-descripcion').value = a.descripcion;
+  requestAnimationFrame(() => ajustarAlto($('campo-descripcion')));
   $('campo-precio').value = formatearCLP(Math.round((a.precioMin + a.precioMax) / 2 / 1000) * 1000 || a.precioMax);
   const faltan = a.faltantes || [];
   $('bloque-faltantes').hidden = faltan.length === 0;
@@ -254,6 +266,13 @@ function pintarAviso() {
   paso.classList.add('entra');
   mostrar('paso-aviso');
 }
+
+// La descripción crece con el texto: las líneas [completar] del final tienen que verse.
+function ajustarAlto(t) {
+  t.style.height = 'auto';
+  t.style.height = t.scrollHeight + 2 + 'px';
+}
+$('campo-descripcion').addEventListener('input', (e) => ajustarAlto(e.target));
 
 /* ---------- Copiar ---------- */
 
@@ -280,10 +299,11 @@ document.querySelectorAll('[data-copiar]').forEach((b) => {
     const campo = $(b.dataset.copiar);
     const ok = await copiar(campo.value);
     const nombre = campo.labels[0].textContent.toLowerCase();
+    const [art, lo] = campo.tagName === 'TEXTAREA' ? ['la', 'la'] : ['el', 'lo'];
     const pendiente = ok && faltaCompletar(campo.value);
     $('aviso-copiado').textContent = !ok ? 'No pudimos copiar. Mantén apretado el texto para copiarlo a mano.'
-      : pendiente ? `Copiamos la ${nombre}, pero todavía dice [completar] en algunas partes. Cámbialas por el dato real antes de publicar.`
-      : `Copiamos el ${nombre}. Ya lo puedes pegar en tu aviso.`;
+      : pendiente ? `Copiamos ${art} ${nombre}, pero todavía dice [completar] en algunas partes. Cámbialas por el dato real antes de publicar.`
+      : `Copiamos ${art} ${nombre}. Ya ${lo} puedes pegar en tu aviso.`;
     if (!ok) return;
     b.classList.add('listo');
     b.textContent = 'Copiado';
@@ -311,7 +331,7 @@ $('boton-rehacer').addEventListener('click', () => {
 $('boton-otra').addEventListener('click', reiniciar);
 
 // Turnstile carga async: lo dejamos listo apenas exista para que el primer análisis no espere.
-if (window.turnstile) iniciarTurnstile();
+if (hayTurnstile()) iniciarTurnstile();
 else document.querySelector('script[src*="turnstile"]')?.addEventListener('load', iniciarTurnstile);
 
 pintarFotos();
