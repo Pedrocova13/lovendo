@@ -122,3 +122,8 @@ test('cada categoría prohibida bloquea el aviso', () => {
     assert.equal(validarAviso({ ...base(), categoria_prohibida: c }).aviso.prohibido, true, c);
   }
 });
+
+test('el precio no aparece como dato faltante: ya lo damos nosotros', () => {
+  const r = validarAviso({ ...base(), datos_faltantes: ['talla', 'Precio', 'precio de venta'] });
+  assert.deepEqual(r.aviso.faltantes, ['talla']);
+});
