@@ -331,6 +331,9 @@ $('boton-rehacer').addEventListener('click', () => {
 });
 $('boton-otra').addEventListener('click', reiniciar);
 
+// Recargar o cerrar con un aviso armado lo pierde y ya gastó uno de los del día.
+addEventListener('beforeunload', (e) => { if (estado.aviso && !$('paso-aviso').hidden) e.preventDefault(); });
+
 // Turnstile carga async: lo dejamos listo apenas exista para que el primer análisis no espere.
 if (hayTurnstile()) iniciarTurnstile();
 else document.querySelector('script[src*="turnstile"]')?.addEventListener('load', iniciarTurnstile);

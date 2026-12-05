@@ -282,3 +282,6 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: none; border
   .paso:not([hidden]), .foto.nueva, .entra .etiqueta-wrap { animation: funde 200ms ease both; }
   @keyframes funde { from { opacity: 0; } }
 }
+
+/* Toques: sin demora de doble toque ni destello gris; el estado :active ya da la respuesta. */
+button, a, label.boton { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
