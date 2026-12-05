@@ -32,7 +32,7 @@ Web pública y gratuita para cualquier persona en Chile que quiera vender algo u
 
 - Cloudflare Pages + Pages Functions, patrón de `sintonia`: estático sin build pesado, `functions/api/[[path]].js`, `wrangler.toml` con `pages_build_output_dir`, deploy con GitHub Actions (`cloudflare/wrangler-action@v3`, `secrets.CLOUDFLARE_API_TOKEN`, `vars.CLOUDFLARE_ACCOUNT_ID`).
 - IA: Cloudflare Workers AI, llamada aislada en un archivo para poder cambiar a Claude después.
-- Repo público `Pedrocova13/lovendo`, carpeta `C:\Users\Lenovo\Documents\lovendo`, cuenta Cloudflare de Pedro.
+- Repo público `Pedrocova13/lovendo`, cuenta Cloudflare de Pedro.
 - Turnstile antes de analizar; límite por persona al día en KV o D1.
 - Fotos reducidas en el navegador (1024 px lado mayor, JPEG).
 - Respuesta del modelo en JSON validado en el servidor; reintento una vez; error amable.
